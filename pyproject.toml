@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dispersion"
+version = "0.1.0"
+description = "Correlation risk premium (dispersion trade) baseline and backtest engine"
+requires-python = ">=3.10"
+# WRDS client: install separately with `pip install --no-deps wrds` (its pandas<2.3 pin
+# has no wheels for recent Pythons). psycopg2-binary and sqlalchemy are what it needs.
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "pyarrow",
+    "psycopg2-binary",
+    "sqlalchemy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["backtest*", "data_loader*", "dispersion*", "metrics*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
